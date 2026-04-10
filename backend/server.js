@@ -9,7 +9,9 @@ const app = express();
 const PORT = 5001;
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: "https://your-frontend-url.vercel.app"
+}));
 app.use(express.json());
 
 // Test route
