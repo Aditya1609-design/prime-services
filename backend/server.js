@@ -1,0 +1,69 @@
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const nodemailer = require("nodemailer");
+
+
+
+const app = express();
+const PORT = 5001;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Test route
+app.get("/", (req, res) => {
+  res.send("Backend running 🚀");
+});
+
+// Contact API
+app.post("/contact", async (req, res) => {
+    const { name, phone, service , email} = req.body;
+  
+    try {
+      // Create transporter
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASS,
+        },
+      });
+  
+      // Email content
+      const mailOptions = {
+        from: "YOUR_EMAIL@gmail.com",
+        to: "YOUR_EMAIL@gmail.com",
+        subject: "New Contact Form Submission",
+        text: `
+          New Lead Received:
+  
+          Name: ${name}
+          Phone: ${phone}
+          Service: ${service}
+          Gmail: ${email}
+        `,
+      };
+  
+      // Send email
+      await transporter.sendMail(mailOptions);
+  
+      res.json({
+        success: true,
+        message: "Email sent successfully ✅",
+      });
+  
+    } catch (error) {
+      console.error(error);
+      res.json({
+        success: false,
+        message: "Failed to send email ❌",
+      });
+    }
+  });
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
