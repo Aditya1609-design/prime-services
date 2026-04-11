@@ -57,9 +57,9 @@ app.post("/contact", async (req, res) => {
   
     } catch (error) {
       console.error(error);
-      res.json({
+      res.status(500).json({
         success: false,
-        message: "Failed to send email ❌",
+        message: error.message,
       });
     }
   });
