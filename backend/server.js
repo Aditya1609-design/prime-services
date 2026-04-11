@@ -10,7 +10,7 @@ const PORT = 5001;
 
 // Middleware
 app.use(cors({
-  origin: "https://your-frontend-url.vercel.app"
+  origin: "https://prime-services-lyart.vercel.app/"
 }));
 app.use(express.json());
 
