@@ -35,8 +35,8 @@ app.post("/contact", async (req, res) => {
   
       // Email content
       const mailOptions = {
-        from: "YOUR_EMAIL@gmail.com",
-        to: "YOUR_EMAIL@gmail.com",
+        from: process.env.EMAIL_USER,
+        to: process.env.EMAIL_USER,
         subject: "New Contact Form Submission",
         text: `
           New Lead Received:
