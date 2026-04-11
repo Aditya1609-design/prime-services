@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 
 const stats = [
   { number: "100+", label: "Happy Clients" },
-  { number: "5+", label: "Years Experience" },
-  { number: "200+", label: "Projects Completed" },
+  { number: "1+", label: "Years Experience" },
+  { number: "100+", label: "Projects Completed" },
   { number: "24/7", label: "Customer Support" },
 ];
 
