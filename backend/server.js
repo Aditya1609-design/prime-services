@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 5001;
 
 // Middleware
 app.use(cors({
-  origin: "https://prime-services-lyart.vercel.app"
+  origin: true;
 }));
 app.use(express.json());
 
