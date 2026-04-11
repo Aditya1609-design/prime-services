@@ -19,6 +19,7 @@ app.get("/", (req, res) => {
 
 // Contact API
 app.post("/contact", async (req, res) => {
+    console.log("BODY:", req.body);  
     const { name, phone, service , email} = req.body;
   
     try {
@@ -33,7 +34,7 @@ app.post("/contact", async (req, res) => {
   
       // Email content
       const mailOptions = {
-        from: process.env.EMAIL_USER,
+        from:`"Prime Services" <${process.env.EMAIL_USER}>`,
         to: process.env.EMAIL_USER,
         subject: "New Contact Form Submission",
         text: `
