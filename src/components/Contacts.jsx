@@ -29,7 +29,12 @@ export default function Contact() {
       });
 
       const data = await res.json();
-      alert(data.message);
+
+      if (!res.ok) {
+        throw new Error(data.message);
+      }
+
+alert(data.message);
 
     } catch (error) {
       console.error(error);
