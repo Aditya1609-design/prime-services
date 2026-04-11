@@ -20,7 +20,7 @@ export default function Contact() {
     e.preventDefault();
 
     try {
-      const res = await fetch("https://prime-services-t7uo.onrender.com/contact", {
+      const res = await fetch("https://prime-services-t7uo.onrender.com/Contacts", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
