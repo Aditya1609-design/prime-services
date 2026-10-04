@@ -8,6 +8,8 @@ import WhyChooseUs from "./components/WhyChooseUs";
 import Stats from "./components/Stats";
 import Testimonials from "./components/Testimonials";
 import Process from "./components/Process";
+import WhatsAppButton from "./components/WhatsappButton";
+import SolarCalculator from "./components/SolarCalculator";
 
 function App() {
   return (
@@ -15,6 +17,7 @@ function App() {
       <Navbar />
       <Hero />
       <Services />
+      <SolarCalculator />
       <WhyChooseUs/>
       <Process />
       <Stats />
@@ -22,6 +25,7 @@ function App() {
       <About />
       <Contacts />
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }
